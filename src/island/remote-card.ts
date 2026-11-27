@@ -1,25 +1,25 @@
 /**
  * 遥控器卡片：把一组“只能发指令、拿不到状态”的按键（红外遥控等）收进一张小岛风格的整卡。
- * 按键不显示开/关状态，按下后短暂变色表示“已发出”。可选在底部放一台有状态的播放器（如 SHIELD）的播放控制。
+ * 按键不显示开/关状态，按下后短暂变色表示“已发出”。可选在底部放一台有状态的播放器（如电视盒子）的播放控制。
  *   type: custom:island-remote-card
  *   name: 投影
  *   icon: mdi:projector
  *   power:                                  # 标题右侧的按键（可选）
- *     - { label: 开, icon: mdi:power, script: script.tou_ying_yi_kai, accent: true }
- *     - { label: 关, icon: mdi:power, script: script.tou_ying_yi_guan }
+ *     - { label: 开, icon: mdi:power, script: script.projector_on, accent: true }
+ *     - { label: 关, icon: mdi:power, script: script.projector_off }
  *   groups:
  *     - title: 信号源
  *       buttons:
- *         - { label: SHIELD, icon: mdi:television-box, script: script.hdmi_tv }
- *         - label: Switch
- *           icon: mdi:nintendo-switch
- *           action: { perform_action: remote.send_command, target: { entity_id: remote.x }, data: { command: HDMI1 } }
+ *         - { label: 电视盒子, icon: mdi:television-box, script: script.input_tv_box }
+ *         - label: 游戏机
+ *           icon: mdi:controller
+ *           action: { perform_action: remote.send_command, target: { entity_id: remote.ir_blaster }, data: { command: HDMI1 } }
  *     - title: 方向
- *       dpad: { remote: remote.tou_ying }    # 十字键 + 确认；默认发 DPAD_UP/DOWN/LEFT/RIGHT/CENTER，可逐个改
+ *       dpad: { remote: remote.tv_box }      # 十字键 + 确认；默认发 DPAD_UP/DOWN/LEFT/RIGHT/CENTER，可逐个改
  *   media:                                  # 有状态的播放器（可选）
- *     entity: media_player.tou_ying
- *     name: SHIELD
- *     remote: remote.tou_ying                # 有它才显示“主页”键
+ *     entity: media_player.tv_box
+ *     name: 电视盒子
+ *     remote: remote.tv_box                  # 有它才显示“主页”键
  *     apps: { com.example.app: 某应用 }       # 补充应用包名 → 中文名（可选，常见的已内置）
  *     position: top                          # 播放控制放在分组上方（默认在最下面）
  * 按键写 `script:` 等同于 perform_action: script.turn_on；也可写完整的 `action:`。

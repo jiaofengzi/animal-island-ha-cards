@@ -4,25 +4,25 @@
  * 中间是满宽十字键圆盘（右上设置、左下返回、右下主页），其下是音量条，最底部是应用快捷入口。
  *
  *   type: custom:island-av-card
- *   projector: { on: script.tou_ying_yi_kai, off: script.tou_ying_yi_guan }
+ *   projector: { on: script.projector_on, off: script.projector_off }
  *   soundbar:
- *     power: script.hui_yin_bi_dian_yuan
- *     volume_up: script.vol_up
- *     volume_down: script.vol_down
- *     mute: script.hui_yin_bi_jing_yin
+ *     power: script.soundbar_power
+ *     volume_up: script.soundbar_volume_up
+ *     volume_down: script.soundbar_volume_down
+ *     mute: script.soundbar_mute
  *   tv:
- *     input: script.hdmi_tv                 # 切到这条线路的脚本
- *     media_player: media_player.tou_ying   # 有状态的电视盒子：开关、正在用哪个应用
- *     remote: remote.tou_ying               # 十字键 / 返回 / 主页走这里（Android TV 键名）
- *     launcher: remote.nvidia_shield        # 打开应用走这里，发 "APP:包名"（可选，默认用 remote）
+ *     input: script.soundbar_input_tv       # 切到这条线路的脚本
+ *     media_player: media_player.tv_box     # 有状态的电视盒子：开关、正在用哪个应用
+ *     remote: remote.tv_box                 # 十字键 / 返回 / 主页走这里（Android TV 键名）
+ *     launcher: remote.tv_box_launcher      # 打开应用走这里，发 "APP:包名"（可选，默认用 remote）
  *     menu: com.android.tv.settings         # 齿轮键打开的应用（可选）
  *     apps:
- *       - { name: 小电视, art: tvface, package: com.xiaodianshi.tv.yst }
+ *       - { name: 某应用, art: tvface, package: com.example.app }
  *   console:
- *     input: script.hdmi_switch
+ *     input: script.soundbar_input_console
  *     hint: 手柄在手，开玩
  *
- * 线路切换不记状态：每次打开默认 TV 页，点 NS 才切过去（同时发切换指令）。
+ * 线路切换不记状态：每次打开默认电视盒子页，点游戏机才切过去（同时发切换指令）。
  * 只有能拿到真实状态的东西才显示状态：电视盒子的开关、正在用的应用。
  */
 import { css, html, LitElement, nothing, svg, unsafeCSS } from "lit";

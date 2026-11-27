@@ -1,16 +1,16 @@
 /**
  * 输入框卡片：一行小岛风格的文字输入框，右边带一个发送按钮，下面可放几个“常用语”胶囊。
  *   type: custom:island-input-card
- *   entity: input_text.ke_ting_bo_bao_wen_ben     # 输入的文字先写进这个 input_text
+ *   entity: input_text.announce_text               # 输入的文字先写进这个 input_text
  *   name: 客厅播报
  *   placeholder: 想让音箱说什么？
  *   button: 播报                                   # 发送按钮上的字，默认“发送”
  *   action:                                         # 写入后执行的动作（可选）
  *     perform_action: script.turn_on
- *     target: { entity_id: script.ke_ting_bo_bao }
+ *     target: { entity_id: script.announce }
  *   presets:                                        # 常用语（可选）：点一下直接发送这句话
- *     - 开开门
  *     - 吃饭啦
+ *     - 该出门了
  * 按回车也会发送。发送成功后清空输入框，按钮短暂显示“已发送”。
  */
 import { css, html, LitElement, nothing, unsafeCSS } from "lit";
