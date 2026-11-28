@@ -429,6 +429,16 @@ export class MushroomTemplateCard extends LitElement implements LovelaceCard {
 
     const weatherSvg = getWeatherSvgIcon(icon);
 
+    // 小岛：卡片彩色 / 素色要说实话。绑定了实体就按实体状态；
+    // 颜色模板给出 disabled / grey 之类（例如“0 盏亮着”）时也算关着。
+    const islandStateObj = this._config.entity
+      ? this.hass.states[this._config.entity]
+      : undefined;
+    const islandInactive =
+      color && /^(disabled|grey|gray|inactive|none|off)$/i.test(String(color).trim())
+        ? true
+        : undefined;
+
     const style = {
       "--tile-color": cssColor,
     };
@@ -539,6 +549,8 @@ export class MushroomTemplateCard extends LitElement implements LovelaceCard {
                                       slot="icon"
                                       .icon=${icon}
                                       .hass=${this.hass}
+                                      .stateObj=${islandStateObj}
+                                      .inactive=${islandInactive}
                                     ></island-state-icon>`}
                               ${badgeIcon || badgeText
                                 ? html`

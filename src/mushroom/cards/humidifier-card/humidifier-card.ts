@@ -110,7 +110,7 @@ export class HumidifierCard
         stateObj,
         "current_humidity"
       );
-      stateDisplay += ` ⸱ ${humidity}`;
+      stateDisplay += ` · ${humidity}`;
     }
 
     const rtl = computeRTL(this.hass);

@@ -189,7 +189,7 @@ export class MediaPlayerCard
         "volume_level",
         this.volume
       );
-      stateDisplay += ` ⸱ ${volume}`;
+      stateDisplay += ` · ${volume}`;
     }
 
     const rtl = computeRTL(this.hass);

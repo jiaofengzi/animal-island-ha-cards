@@ -253,6 +253,81 @@ export const ART: Record<string, Art> = {
       <path class="slosh" d="M16.2 29.4c2.6-1.8 5.2 1.8 7.8 0s5.2-1.8 7.8 0a7.8 7.8 0 0 1-15.6 0z" fill="#5aa7f0"/>
       <circle cx="21" cy="25" r="1.6" fill="#fff"/><circle cx="26.4" cy="23.6" r="1" fill="#fff"/>`,
   },
+  dryer: {
+    tone: "orange",
+    svg: `
+      <rect x="8.5" y="6" width="31" height="36" rx="7" fill="#fff"/>
+      <path d="M8.5 13a7 7 0 0 1 7-7h17a7 7 0 0 1 7 7v1.5h-31z" fill="#ffe2c4"/>
+      <circle cx="14.4" cy="10.4" r="1.8" fill="#ff9a3c"/><circle cx="19.6" cy="10.4" r="1.8" fill="#ffcc3d"/>
+      <rect x="26.5" y="9" width="8.5" height="2.8" rx="1.4" fill="#e2b07a"/>
+      <circle cx="24" cy="28.4" r="10.2" fill="#ffe2c4"/>
+      <circle cx="24" cy="28.4" r="7.8" fill="#fff6e8"/>
+      <g class="spin-drum">
+        <path d="M18.6 25.4l2.4-1.6h2.2l2.4 1.6-1.2 1.8-.8-.5v4.4h-3v-4.4l-.8.5z" fill="#ff8fab"/>
+        <path d="M24.4 29.2l2-1.3h1.8l2 1.3-1 1.5-.6-.4v3.4h-2.6v-3.4l-.6.4z" fill="#5aa7f0"/>
+      </g>
+      <g class="glow" stroke="#ff9a3c" stroke-width="1.6" stroke-linecap="round" fill="none">
+        <path d="M17 18.8c-1-1 1-2 0-3M31 18.8c-1-1 1-2 0-3"/>
+      </g>`,
+  },
+  "car": {
+    tone: "sky",
+    svg: `
+      <ellipse cx="24" cy="42" rx="17" ry="2.6" fill="#3aa9c9"/>
+      <path d="M7.5 29.5c0-4.2 2.4-6.9 6.2-7.8l3.5-7a5.4 5.4 0 0 1 4.8-3h4a5.4 5.4 0 0 1 4.8 3l3.5 7c3.8.9 6.2 3.6 6.2 7.8v5a2.6 2.6 0 0 1-2.6 2.6H10.1a2.6 2.6 0 0 1-2.6-2.6z" fill="#fffaf0"/>
+      <path d="M24 11.7h2a5.4 5.4 0 0 1 4.8 3l3.5 7c3.8.9 6.2 3.6 6.2 7.8v5a2.6 2.6 0 0 1-2.6 2.6H24z" fill="#f1e5c8"/>
+      <path d="M17.8 21.8l2.7-5.6a2.2 2.2 0 0 1 2-1.3h3a2.2 2.2 0 0 1 2 1.3l2.7 5.6z" fill="#c4ecff"/>
+      <circle cx="14" cy="28.6" r="3.6" fill="#fff"/><circle cx="14" cy="28.8" r="2.2" fill="#6b4a2b"/>
+      <circle cx="34" cy="28.6" r="3.6" fill="#fff"/><circle cx="34" cy="28.8" r="2.2" fill="#6b4a2b"/>
+      <ellipse cx="19.6" cy="32.2" rx="2" ry="1.2" fill="#ff8fab"/><ellipse cx="28.4" cy="32.2" rx="2" ry="1.2" fill="#ff8fab"/>
+      <path d="M21.6 31.4h4.8a2.4 2.4 0 0 1-4.8 0z" fill="#e0606e"/>
+      <circle cx="14.5" cy="37.4" r="4" fill="#6b4a2b"/><circle cx="14.5" cy="37.4" r="1.6" fill="#c4bba6"/>
+      <circle cx="33.5" cy="37.4" r="4" fill="#6b4a2b"/><circle cx="33.5" cy="37.4" r="1.6" fill="#c4bba6"/>`,
+  },
+  "floor-heat": {
+    tone: "orange",
+    svg: `
+      <g class="rise" stroke="#fff3c4" stroke-width="3" stroke-linecap="round" fill="none">
+        <path d="M14 29c-2.6-2.4 2.6-4.6 0-7s2.6-4.6 0-7"/>
+        <path d="M24 27c-2.6-2.4 2.6-4.6 0-7s2.6-4.6 0-7"/>
+        <path d="M34 29c-2.6-2.4 2.6-4.6 0-7s2.6-4.6 0-7"/>
+      </g>
+      <rect x="5" y="32" width="38" height="10" rx="3.4" fill="#e2b07a"/>
+      <rect x="5" y="32" width="38" height="4" rx="2" fill="#f4cf9c"/>
+      <path d="M14 36.5v5.5M25 36.5v5.5M35 36.5v5.5" stroke="#c98d55" stroke-width="1.6"/>
+      <path d="M9 39.5h30" stroke="#ff9a3c" stroke-width="1.8" stroke-dasharray="3 2.4" stroke-linecap="round"/>`,
+  },
+  "bath-heater": {
+    tone: "red",
+    svg: `
+      <rect x="6" y="6" width="36" height="36" rx="9" fill="#fffaf0"/>
+      <path d="M24 6h9a9 9 0 0 1 9 9v18a9 9 0 0 1-9 9h-9z" fill="#f1e5c8"/>
+      <rect x="11" y="10.5" width="26" height="5" rx="2.5" fill="#ffcc3d"/>
+      <rect x="11" y="32.5" width="26" height="5" rx="2.5" fill="#ffcc3d"/>
+      <circle cx="24" cy="24" r="6.6" fill="#e3eaf0"/>
+      <g class="spin-c" fill="#a3b8cb">
+        <path d="M24 24c-1.6-2-1.4-4.8.4-5.2 1.9-.4 2.8 2-.4 5.2z"/>
+        <path d="M24 24c-1.6-2-1.4-4.8.4-5.2 1.9-.4 2.8 2-.4 5.2z" transform="rotate(120 24 24)"/>
+        <path d="M24 24c-1.6-2-1.4-4.8.4-5.2 1.9-.4 2.8 2-.4 5.2z" transform="rotate(240 24 24)"/>
+      </g>
+      <circle cx="24" cy="24" r="1.6" fill="#fff"/>`,
+  },
+  "air-fresh": {
+    tone: "green",
+    svg: `
+      <rect x="5" y="9" width="24" height="30" rx="6.5" fill="#fffaf0"/>
+      <path d="M17 9h5.5A6.5 6.5 0 0 1 29 15.5v17a6.5 6.5 0 0 1-6.5 6.5H17z" fill="#f1e5c8"/>
+      <rect x="10" y="15" width="14" height="2.6" rx="1.3" fill="#cfdbe6"/>
+      <rect x="10" y="20.5" width="14" height="2.6" rx="1.3" fill="#cfdbe6"/>
+      <rect x="10" y="26" width="14" height="2.6" rx="1.3" fill="#cfdbe6"/>
+      <circle cx="12" cy="33.5" r="1.7" fill="#6cc96a"/>
+      <g class="wind" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none">
+        <path d="M32 17.5h7a3 3 0 1 0-3-3"/>
+        <path d="M32 24h10"/>
+        <path d="M32 30.5h6a3 3 0 1 1-3 3"/>
+      </g>
+      <path d="M40.5 21c-3.4-.4-5.6 1.6-5.4 4.6 3 .2 5.2-1.6 5.4-4.6z" fill="#8fdc8a"/>`,
+  },
   gift: {
     tone: "purple",
     svg: `
@@ -676,7 +751,12 @@ const MDI_RULES: [RegExp, string][] = [
   [/^(account-arrow-right|bag-suitcase|suitcase|airplane)/, "person-away"],
   [/^(account|face|human|home-account|baby)/, "person"],
   [/^(cat|paw|dog|food-drumstick|bowl)/, "cat"],
-  [/^(washing-machine|tumble-dryer|dishwasher)/, "washer"],
+  [/^(tumble-dryer)/, "dryer"],
+  [/^(washing-machine|dishwasher)/, "washer"],
+  [/^(heat-wave|heating-coil)/, "bath-heater"],
+  [/^(radiator|floor-heat|heat-pump|water-boiler)/, "floor-heat"],
+  [/^car(-electric|-hatchback|-side)?$/, "car"],
+  [/^(air-filter|fan-auto)$/, "air-fresh"],
   [/^(package|gift|update|cellphone-arrow-down|archive-arrow)/, "gift"],
   [/^(thermometer|temperature)/, "thermo"],
   [/^(air-humidifier|air-purifier)/, "humidifier"],
@@ -701,6 +781,23 @@ const CLIMATE_TONE: Record<string, Tone> = { cool: "blue", heat: "orange", heat_
 const WEATHER: Record<string, string> = { sunny: "sun", "clear-night": "shield-night", partlycloudy: "cloud", cloudy: "cloud", fog: "cloud", rainy: "rain", pouring: "rain", "lightning-rainy": "rain", snowy: "cloud", "snowy-rainy": "rain", windy: "cloud" };
 
 export const INACTIVE = new Set(["off", "closed", "unavailable", "unknown", "standby", "idle", "docked", "none"]);
+// 有些集成直接报中文状态（如“待机中”“空闲中(基站内)”），按开头的词判断。
+const INACTIVE_ZH = /^(待机|空闲|关闭|已关闭|关机|离线|未知|停止)/;
+// 这些实体没有开关状态（状态是“上次触发时间”），按钮式的卡片一律用素色，不假装“开着”。
+const STATELESS = new Set(["scene", "button", "input_button", "event"]);
+
+export function isInactive(s: StateLike, state = s.state): boolean {
+  if (STATELESS.has(s.entity_id.split(".")[0])) return true;
+  return INACTIVE.has(state) || INACTIVE_ZH.test(state);
+}
+
+/** 文字颜色以外的“好坏”配色：温度按冷 / 舒适 / 热分三档，不用报警似的红色。 */
+function temperatureTone(s: StateLike): Tone | undefined {
+  if (s.attributes.device_class !== "temperature") return undefined;
+  const v = Number.parseFloat(s.state);
+  if (!Number.isFinite(v)) return undefined;
+  return v < 16 ? "sky" : v <= 27 ? "green" : "orange";
+}
 
 function fromIcon(icon?: string): string | undefined {
   // icon: island:cat 这种写法直接指定插画
@@ -760,6 +857,8 @@ export function resolveArt(icon: string | undefined, stateObj?: StateLike): stri
 export function resolveTone(art: string | undefined, stateObj?: StateLike): Tone {
   if (stateObj?.entity_id.startsWith("climate.")) return CLIMATE_TONE[stateObj.state] ?? "blue";
   if (stateObj?.entity_id.startsWith("person.") && stateObj.state !== "home") return "blue";
+  const temp = stateObj && /^(sensor|number|input_number)\./.test(stateObj.entity_id) ? temperatureTone(stateObj) : undefined;
+  if (temp) return temp;
   if (art && ART[art]) return ART[art].tone;
   // 用了 HA 原图标（没有插画）时，颜色仍跟着设备类型走：灯是暖橙、窗帘是绿……
   const byState = fromState(stateObj);

@@ -32,7 +32,7 @@ const result = await build({
   bundle: true,
   format: 'esm',
   target: 'es2020',
-  minify: false,
+  minify: true,
   sourcemap: false,
   legalComments: 'eof',
   tsconfig: 'tsconfig.cards.json',

@@ -89,8 +89,15 @@ export class EntityChip extends LitElement implements LovelaceChip {
 
     const active = isActive(stateObj);
 
+    // 小岛约定：关着时颜色已经说明了状态，不再写“已关闭”，改显示名字；不可用时仍显示状态。
+    const contentInfo = this._config.content_info ?? "state";
+    const quietOff =
+      contentInfo === "state" &&
+      !active &&
+      stateObj.state !== "unavailable" &&
+      stateObj.state !== "unknown";
     const content = computeInfoDisplay(
-      this._config.content_info ?? "state",
+      quietOff ? "name" : contentInfo,
       name,
       stateDisplay,
       stateObj,

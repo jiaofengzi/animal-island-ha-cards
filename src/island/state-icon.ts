@@ -5,7 +5,7 @@
  */
 import { css, html, LitElement, PropertyValues } from "lit";
 import { unsafeSVG } from "lit/directives/unsafe-svg.js";
-import { ART, INACTIVE, resolveArt, resolveTone, StateLike, TONES } from "./art";
+import { ART, isInactive, resolveArt, resolveTone, StateLike, TONES } from "./art";
 
 const LIVE_STATES = new Set(["on", "playing", "cleaning", "returning", "heat", "cool", "heat_cool", "auto", "dry", "fan_only", "triggered", "opening", "closing", "unlocking", "locking", "arming", "pending"]);
 
@@ -16,7 +16,11 @@ export class IslandStateIcon extends LitElement {
     icon: {},
     stateValue: { attribute: false },
     fill: { attribute: false },
+    inactive: { attribute: false },
   };
+
+  /** 显式指定关着 / 开着；不给就按实体状态判断。 */
+  declare inactive?: boolean;
 
   /** 原样转交给 HA 的 ha-state-icon，本组件不读取它。 */
   declare hass: unknown;
@@ -31,7 +35,8 @@ export class IslandStateIcon extends LitElement {
     const s = this.stateObj;
     const state = this.stateValue ?? s?.state;
     const art = resolveArt(this.icon, s);
-    const inactive = s ? INACTIVE.has(state ?? "") : false;
+    // 没有实体的模板卡等可以直接告诉图标“现在算关着”（inactive）。
+    const inactive = this.inactive ?? (s ? isInactive(s, state ?? "") : false);
     const live = !inactive && (!s || LIVE_STATES.has(state ?? ""));
     this.toggleAttribute("data-inactive", inactive);
     this.toggleAttribute("data-unavailable", state === "unavailable" || state === "unknown");
@@ -128,6 +133,11 @@ export class IslandStateIcon extends LitElement {
     @media (prefers-reduced-motion: no-preference) {
       :host([data-live]) .spin { animation: island-spin 1.1s linear infinite; transform-box: view-box; transform-origin: 24px 20px; }
       :host([data-live]) .glow { animation: island-glow 1.8s ease-in-out infinite; }
+      :host([data-live]) .spin-c { animation: island-spin 1.1s linear infinite; transform-box: view-box; transform-origin: 24px 24px; }
+      :host([data-live]) .spin-drum { animation: island-spin 2.4s linear infinite; transform-box: view-box; transform-origin: 24px 28.4px; }
+      :host([data-live]) .rise path { animation: island-rise 1.8s ease-in-out infinite; }
+      :host([data-live]) .rise path:nth-child(2) { animation-delay: .3s; }
+      :host([data-live]) .rise path:nth-child(3) { animation-delay: .6s; }
       :host([data-live]) .wind path { animation: island-wind 1.4s ease-in-out infinite; }
       :host([data-live]) .wind path:nth-child(2) { animation-delay: .2s; }
       :host([data-live]) .wind path:nth-child(3) { animation-delay: .4s; }
@@ -145,6 +155,8 @@ export class IslandStateIcon extends LitElement {
       :host([data-live]) .drops path:nth-child(3) { animation-delay: .8s; }
     }
     @keyframes island-spin { to { transform: rotate(360deg); } }
+    @keyframes island-rise { 0% { transform: translateY(3px); opacity: .2; } 50% { opacity: 1; } 100% { transform: translateY(-3px); opacity: .2; } }
+    :host([data-inactive]) .rise { opacity: 0; }
     @keyframes island-glow { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
     @keyframes island-wind { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(2px); opacity: 1; } }
     @keyframes island-note { 0% { transform: translateY(3px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-6px); opacity: 0; } }
